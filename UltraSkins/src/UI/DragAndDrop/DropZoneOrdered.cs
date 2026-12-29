@@ -1,6 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
-
+using BatonPassLogger;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
@@ -98,7 +98,7 @@ namespace UltraSkins.UI.DAD
             }
             Tile.SetParent(content);
             Tile.SetSiblingIndex(newIndex);
-            Debug.Log("Set index to " + newIndex);
+            BatonPass.Debug("Set index to " + newIndex);
             searchbox.RefreshItems();
         }
 
@@ -116,6 +116,7 @@ namespace UltraSkins.UI.DAD
             drag.GetComponent<DraggableItem>()?.SetHoverZone(this.gameObject);
             Border.color = Color.blue;
             DoBarPostitioning = true;
+            NoSkinsSetModel.SetActive(false);
             if (barRoutine == null)
                 barRoutine = StartCoroutine(MouseToBarPostition());
         }
@@ -133,6 +134,10 @@ namespace UltraSkins.UI.DAD
             {
                 StopCoroutine(barRoutine);
                 barRoutine = null;
+            }
+            if (content.childCount == 0)
+            {
+                NoSkinsSetModel.SetActive(true);
             }
         }
         // Update is called once per frame

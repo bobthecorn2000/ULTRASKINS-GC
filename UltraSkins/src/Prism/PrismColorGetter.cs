@@ -12,13 +12,14 @@ namespace UltraSkins.Prism
 
         Renderer rend;
         public string weaponName;
-        MaterialPropertyBlock prismcolors = new MaterialPropertyBlock();
+        MaterialPropertyBlock prismcolors; 
         Color[] colors = new Color[] {new Color(1f, 0f, 0f, 1f), new Color(0f, 1f, 0f, 0f), new Color(0f, 0f, 1f, 1f) };
         private int mode = 0;
         private int preset = 0;
 
         void Start()
         {
+            prismcolors = new MaterialPropertyBlock();
             rend = GetComponent<Renderer>();
             PrismBeam.OnRecieveColorBeam += RecieveBeam;
             if (!string.IsNullOrEmpty(weaponName))

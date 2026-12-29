@@ -13,8 +13,9 @@ using Newtonsoft.Json.Linq;
 using UltraSkins.UI.Settings;
 // for PropertyMaker
 
-namespace UltraSkins.Configuration
+namespace UltraSkins.Legacy.Configuration
 {
+    [Obsolete("To be replaced with Sparse")]
     public class SettingsManager : MonoBehaviour
     {
         private readonly int userdataversion = 1;

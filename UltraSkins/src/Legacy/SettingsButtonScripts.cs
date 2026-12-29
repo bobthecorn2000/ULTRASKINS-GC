@@ -4,7 +4,7 @@ using UnityEngine;
 using System.IO;
 using System;
 using System.Reflection;
-namespace UltraSkins.Configuration
+namespace UltraSkins.Legacy.Configuration
 {
     public class SettingsButtonScripts : MonoBehaviour
     {

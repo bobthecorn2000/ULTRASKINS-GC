@@ -89,16 +89,16 @@ namespace UltraSkins.BatonTouchNotifier
             {
                 case BTNotifPriority.Warning:
                     return Color.yellow;
-                    break;
+                    
                 case BTNotifPriority.Error:
                     return Color.red;
-                    break;
+                    
                 case BTNotifPriority.Generic:
                     return Color.white;
-                    break;
+                    
                 case BTNotifPriority.Info:
                     return Color.cyan;
-                    break;
+                    
                 default: 
                 return Color.white;
             }

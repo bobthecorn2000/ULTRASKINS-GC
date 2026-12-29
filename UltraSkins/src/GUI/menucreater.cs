@@ -19,7 +19,7 @@ using BepInEx.Bootstrap;
 using UltraSkins.Configuration;
 using UltraSkins.UI.Camp;
 using UltraSkins.UI.Animation;
-
+using UltraSkins.Legacy.Configuration;
 //using UnityEngine.UIElements;
 
 
@@ -38,7 +38,7 @@ namespace UltraSkins.UI
         public static string folderupdater;
         static GameObject batonpassGUIInst = null;
         
-        public static void makethemenu()
+        public static void MakeTheMenu()
         {
             BatonPass.Debug("BATON PASS: WE ARE IN MAKETHEMENU()");
 
@@ -70,65 +70,12 @@ namespace UltraSkins.UI
 
                     BatonPass.Info("finished search");
                     BatonPass.Info("HEARYEE HEAR YEE TRANSFORM IS " + mainmenu.ToString());
-                    GameObject V1;
+                    
                     bool usev1color = sMan.GetSettingValue<bool>("V1Color");
 
                     if (usev1color)
                     {
-                        BatonPass.Info(ColorBlindSettings.Instance.variationColors[2].r + " " + ColorBlindSettings.Instance.variationColors[2].g + " " + ColorBlindSettings.Instance.variationColors[2].b);
-
-
-
-
-                        GameObject Knuckleblaster;
-                        GameObject Whiplash;
-                        GameObject Wings;
-
-                        //mainmenu.AddComponent<TextureOverWatch>();
-                        V1 = mainmenu.transform.Find("V1").gameObject;
-                        ColorBlindGet v1cb = V1.AddComponent<ColorBlindGet>();
-                        v1cb.variationColor = true;
-                        v1cb.variationNumber = 0;
-                        v1cb.UpdateColor();
-
-                        Wings = V1.transform.Find("Wings").gameObject;
-                        ColorBlindGet WingCB = Wings.AddComponent<ColorBlindGet>();
-                        WingCB.variationColor = true;
-                        WingCB.variationNumber = 0;
-                        WingCB.UpdateColor();
-                        //Color VariantColorB = new Color(ColorBlindSettings.Instance.variationColors[0].r, ColorBlindSettings.Instance.variationColors[0].g, ColorBlindSettings.Instance.variationColors[0].b, 1f);
-                        //CanvasRenderer V1Renderer = V1.GetComponentInChildren<CanvasRenderer>();
-                        //V1Renderer.SetColor(VariantColorB);
-
-
-                        Knuckleblaster = V1.transform.Find("Knuckleblaster").gameObject;
-                        ColorBlindGet KBcb = Knuckleblaster.AddComponent<ColorBlindGet>();
-                        KBcb.variationColor = true;
-                        KBcb.variationNumber = 2;
-                        KBcb.UpdateColor();
-
-                        //Color VariantColorR = new Color(ColorBlindSettings.Instance.variationColors[2].r, ColorBlindSettings.Instance.variationColors[2].g, ColorBlindSettings.Instance.variationColors[2].b, 1f);
-                        //CanvasRenderer KBRenderer = Knuckleblaster.GetComponentInChildren<CanvasRenderer>();
-
-                        //KBRenderer.SetColor(VariantColorR);
-
-
-                        Whiplash = V1.transform.Find("Whiplash").gameObject;
-                        ColorBlindGet WLcb = Whiplash.AddComponent<ColorBlindGet>();
-                        WLcb.variationColor = true;
-                        WLcb.variationNumber = 1;
-                        WLcb.UpdateColor();
-
-                        //Color VariantColorG = new Color(ColorBlindSettings.Instance.variationColors[1].r, ColorBlindSettings.Instance.variationColors[1].g, ColorBlindSettings.Instance.variationColors[1].b, 1f);
-                        //CanvasRenderer WLRenderer = Whiplash.GetComponentInChildren<CanvasRenderer>();
-                        Button oldstart = mainmenu.GetComponentInChildren<Button>();
-
-                        //GameObject UltraskinsMenubutton = new GameObject();
-                        //Button newstart = UltraskinsMenubutton.AddComponent<Button>();
-                        //Image newImage = UltraskinsMenubutton.AddComponent<Image>();
-                        //UltraskinsMenubutton.transform.parent = mainmenu.transform;
-
-                        //WLRenderer.SetColor(VariantColorG);
+                        ColorV1(mainmenu);
                     }
                     canvas = rootCanvas;
                     GameObject prefabmenu;
@@ -179,24 +126,30 @@ namespace UltraSkins.UI
                             EMM.RefreshButton.onClick.AddListener(() => Mman.RefreshHandlerPage());
                             //ObjectActivateInSequence activateanimator = contentfolder.AddComponent<ObjectActivateInSequence>();
                             BatonPass.Debug("generating buttons");
-                            Mman.GenerateButtons();
-                           // Mman.RefreshableActivateAnimator = activateanimator;
-                           // Mman.RefreshableContentFolder = contentfolder;
-                            if (Directory.Exists(USC.LEGACYGCDIR))
+                            EMM.GenerateButtons();
+                            // Mman.RefreshableActivateAnimator = activateanimator;
+                            // Mman.RefreshableContentFolder = contentfolder;
+                            try
                             {
-                                sMan.aboutMenu.MDtag.SetActive(true);
-                                EMM.MigrationToolButton.SetActive(true);
-                                Mman.PopulateMigrateMenu(EMM.MigrationPage,EMM);
-                                EMM.MigrationPage.ActivateMigratorTool();
+                                if (Directory.Exists(USC.LEGACYGCDIR))
+                                {
+                                    sMan.aboutMenu.MDtag.SetActive(true);
+                                    EMM.MigrationToolButton.SetActive(true);
+                                    Mman.PopulateMigrateMenu(EMM.MigrationPage, EMM);
+                                    EMM.MigrationPage.ActivateMigratorTool();
+                                }
+                                if (handInstance.ThunderStoreMode)
+                                {
+                                    sMan.aboutMenu.TStag.SetActive(true);
+                                    EMM.ThunderstoreFixButton.SetActive(true);
+                                    Mman.PopulateThunderstoreMenu(EMM.thunderstoreHandle, EMM);
+                                }
+                                EMM.SettingsButton.onClick.AddListener(() => sMan.ESCobject.GetComponent<MenuEsc>().previousPage = Canvaspanel);
                             }
-                            if (handInstance.ThunderStoreMode)
+                            catch(Exception ex)
                             {
-                                sMan.aboutMenu.TStag.SetActive(true);
-                                EMM.ThunderstoreFixButton.SetActive(true);
-                                Mman.PopulateThunderstoreMenu(EMM.thunderstoreHandle,EMM);
+                                BatonPass.Error(ex.ToString());
                             }
-                            EMM.SettingsButton.onClick.AddListener(() => sMan.ESCobject.GetComponent<MenuEsc>().previousPage = Canvaspanel);
-                            
 
 
                             // Now load the ultraskins button
@@ -243,6 +196,75 @@ namespace UltraSkins.UI
             }
             BatonPass.Debug("INIT BATON PASS: We are returning");
             return;
+        }
+
+
+        //this has no purpose other then to be pretty
+        private static void ColorV1(GameObject mainmenu)
+        {
+            try
+            {
+                GameObject V1;
+                BatonPass.Info(ColorBlindSettings.Instance.variationColors[2].r + " " + ColorBlindSettings.Instance.variationColors[2].g + " " + ColorBlindSettings.Instance.variationColors[2].b);
+
+
+
+
+                GameObject Knuckleblaster;
+                GameObject Whiplash;
+                GameObject Wings;
+
+                //mainmenu.AddComponent<TextureOverWatch>();
+                V1 = mainmenu.transform.Find("V1").gameObject;
+                ColorBlindGet v1cb = V1.AddComponent<ColorBlindGet>();
+                v1cb.variationColor = true;
+                v1cb.variationNumber = 0;
+                v1cb.UpdateColor();
+
+                Wings = V1.transform.Find("Wings").gameObject;
+                ColorBlindGet WingCB = Wings.AddComponent<ColorBlindGet>();
+                WingCB.variationColor = true;
+                WingCB.variationNumber = 0;
+                WingCB.UpdateColor();
+                //Color VariantColorB = new Color(ColorBlindSettings.Instance.variationColors[0].r, ColorBlindSettings.Instance.variationColors[0].g, ColorBlindSettings.Instance.variationColors[0].b, 1f);
+                //CanvasRenderer V1Renderer = V1.GetComponentInChildren<CanvasRenderer>();
+                //V1Renderer.SetColor(VariantColorB);
+
+
+                Knuckleblaster = V1.transform.Find("Knuckleblaster").gameObject;
+                ColorBlindGet KBcb = Knuckleblaster.AddComponent<ColorBlindGet>();
+                KBcb.variationColor = true;
+                KBcb.variationNumber = 2;
+                KBcb.UpdateColor();
+
+                //Color VariantColorR = new Color(ColorBlindSettings.Instance.variationColors[2].r, ColorBlindSettings.Instance.variationColors[2].g, ColorBlindSettings.Instance.variationColors[2].b, 1f);
+                //CanvasRenderer KBRenderer = Knuckleblaster.GetComponentInChildren<CanvasRenderer>();
+
+                //KBRenderer.SetColor(VariantColorR);
+
+
+                Whiplash = V1.transform.Find("Whiplash").gameObject;
+                ColorBlindGet WLcb = Whiplash.AddComponent<ColorBlindGet>();
+                WLcb.variationColor = true;
+                WLcb.variationNumber = 1;
+                WLcb.UpdateColor();
+
+                //Color VariantColorG = new Color(ColorBlindSettings.Instance.variationColors[1].r, ColorBlindSettings.Instance.variationColors[1].g, ColorBlindSettings.Instance.variationColors[1].b, 1f);
+                //CanvasRenderer WLRenderer = Whiplash.GetComponentInChildren<CanvasRenderer>();
+                Button oldstart = mainmenu.GetComponentInChildren<Button>();
+
+                //GameObject UltraskinsMenubutton = new GameObject();
+                //Button newstart = UltraskinsMenubutton.AddComponent<Button>();
+                //Image newImage = UltraskinsMenubutton.AddComponent<Image>();
+                //UltraskinsMenubutton.transform.parent = mainmenu.transform;
+
+                //WLRenderer.SetColor(VariantColorG);
+            }
+            catch (Exception ex)
+            {
+                BatonPass.Warn("Coloring V1 in the menu failed. this probably isnt that big of a deal");
+                BatonPass.Warn(ex.ToString());
+            }
         }
 
 
@@ -421,7 +443,7 @@ namespace UltraSkins.UI
                             MenuManager Mman = backdrop.AddComponent<MenuManager>();
                             GameObject contentfolder = backdrop.transform.Find("Scroll View/Viewport/Content/UltraButton").gameObject;
                             ULTRASKINHand handInstance = ULTRASKINHand.HandInstance;
-                            Mman.GenerateButtons(contentfolder);
+                           // Mman.GenerateButtons(contentfolder);
 
 
 

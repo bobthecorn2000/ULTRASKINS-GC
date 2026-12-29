@@ -1,0 +1,67 @@
+{
+  "Version": "2.0",
+  "Header": "UltraSkins",
+  "Pages": [
+    {
+      "Label": "General",
+      "PageID": "General",
+      "Catagories": [
+        {
+          "Label": "General",
+          "Widgets": [
+            {
+              "Label": "V1 colored in menu",
+              "WidgetType": "Bool",
+              "ID": "V1Color",
+              "Disclaimer": "Requires Restart",
+              "DefaultValue": true
+            }
+          ]
+        },
+        {
+          "Label": "ExMan File Explorer",
+          "Widgets": [
+            {
+              "Label": "Use Dynamic Thumbnails in file viewer",
+              "WidgetType": "Bool",
+              "ID": "TN_In_FileViewer",
+              "Disclaimer": "Requires Restart",
+              "DefaultValue": true
+            },
+            {
+              "ID": "TN_MaxAmount",
+              "Label": "Cap on Dynamic Thumbnails",
+              "WidgetType": "Int",
+              "DefaultValue": 100,
+              "Disclaimer": "Higher values use more RAM"
+            }
+          ]
+        },
+        {
+          "Label": "Skin Maker",
+          "Widgets": [
+            {
+              "Label": "PNG Conversions per frame",
+              "WidgetType": "Int",
+              "ID": "MaxTextureToPngPerFrame",
+              "DefaultValue": 3
+            }
+          ]
+        },
+        {
+          "Label": "BatonPass",
+          "Widgets": [
+            {
+              "Label": "Log Level",
+              "WidgetType": "DropDown",
+              "ID": "LogLevel",
+              "DefaultValue": "Warning",
+              "Options": [ "Fatal", "Success", "Error", "Warning", "Info", "Debug" ]
+            }
+          ]
+        }
+      ]
+
+    }
+  ]
+}

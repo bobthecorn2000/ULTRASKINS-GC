@@ -128,7 +128,7 @@ namespace UltraSkins.Utils
             File.WriteAllText(ProfileService.Instance.DataFile, JsonConvert.SerializeObject(AppliedSkinSave));
         }
 
-        public string[] Load()
+        public AppliedSkinSaveInfo Load()
         {
             try
             {
@@ -138,8 +138,8 @@ namespace UltraSkins.Utils
                 {
                     BatonPass.Warn($"This file was saved with {AppliedSkinSave.ModVersion}. Current Version is {USC.VERSION}. It is possible it may not load correctly");
                 }
-                string[] SkinPaths = AppliedSkinSave?.SkinLocation;
-                return SkinPaths;
+                //HashSet<string> SkinPaths = AppliedSkinSave?.SkinLocation.ToHashSet<string>();
+                return AppliedSkinSave;
             }
             catch (FileNotFoundException ex)
             {

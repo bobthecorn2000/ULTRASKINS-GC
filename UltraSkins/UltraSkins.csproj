@@ -12,6 +12,12 @@
     <Configurations>Debug;Release;Canary;Alpha</Configurations>
   </PropertyGroup>
 
+
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\LegacyDefaultSettings.USGC" />
+    <EmbeddedResource Include="Resources\DefaultSettings.USGC" />
+  </ItemGroup>
+
 	
   <ItemGroup>
     <PackageReference Include="BepInEx.Analyzers" Version="1.*" PrivateAssets="all" />

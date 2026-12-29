@@ -179,7 +179,7 @@ namespace UltraSkins.ExMan
                 if ((file.Extension == ".png" || file.Extension == ".jpg" || file.Extension == ".jpeg" || file.Extension == ".tga" || file.Extension == ".gif") && hardcap == false)
                 {
                     overcount++;
-                    if (overcount >  SettingsManager.Instance.GetSettingValue<int>("TN_MaxAmount") )
+                    if (overcount >  Legacy.Configuration.SettingsManager.Instance.GetSettingValue<int>("TN_MaxAmount") )
                     {
                         hardcap = true;
                     }

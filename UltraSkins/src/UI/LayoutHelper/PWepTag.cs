@@ -8,7 +8,7 @@ namespace UltraSkins.UI.Layout
     {
         public ChildCycler.PWeaponModel pWeaponModel;
         public bool SupportID;
-       
+        
         public bool SupportEmissive;
 
         public void Start()

@@ -4,6 +4,8 @@ using System;
 using System.IO;
 using System.Reflection;
 using System.Collections.Generic;
+using UnityEngine;
+using UltraSkins.Weaver;
 
 
 namespace UltraSkins
@@ -17,11 +19,12 @@ namespace UltraSkins
 
         // Versions
         public const string VERSION = "8.0.0";
-        public static readonly string[] SupportedPackFormats = { "4.0" };
+        public static readonly string[] SupportedPackFormats = { "4.0", "5.0" };
         
         public const string GCSKINVERSION = "4.0";
         public const int RAYVERSION = 1;
 
+        public const string SParceVersion = "2.0";
 
         // MAIN STUFF
         
@@ -52,6 +55,10 @@ namespace UltraSkins
         public const string PACKFILE = "pack.GCMD";
         public const string TSMANIFEST = "manifest.json";
 
+
+        //Embeded Files
+        public const string BASECONFIGDATA = "UltraSkins.Resources.DefaultSettings.USGC";
+        public const string LEGACYCONFIGDATA = "UltraSkins.Resources.LegacyDefaultSettings.USGC";
 
         // Resticted info
         public static readonly Dictionary<string, string> ReservedNameJokes = new(StringComparer.OrdinalIgnoreCase)
@@ -88,6 +95,20 @@ namespace UltraSkins
 
 
         };
+
+        //Accent Colors
+
+        public static readonly Dictionary<SkinProfileDirType, Color32> ModManagerAccentColors = new()
+        {
+          { SkinProfileDirType.Thunderstore, new Color32(23, 255, 176, 255)},
+          { SkinProfileDirType.R2modman, new Color32(23, 255, 176, 255)},
+          { SkinProfileDirType.Global, new Color32(255, 255, 255, 255)},
+          { SkinProfileDirType.Version, new Color32(100, 100, 200, 255)},
+          { SkinProfileDirType.Gale, new Color32(22, 163, 74, 255)},
+          { SkinProfileDirType.Other, new Color32(122, 202, 233, 255)}
+
+        };
+
 
         //Generic Names
         public const string NullTextureName = "NullTexture";

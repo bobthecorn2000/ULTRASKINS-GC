@@ -1,10 +1,12 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
-
+using System.Text;
+using TMPro;
+using UltraSkins.Weaver;
 using UnityEngine;
-using UnityEngine.UI;
 using UnityEngine.EventSystems;
-using System;
+using UnityEngine.UI;
 namespace UltraSkins.UI.Camp
 
 {
@@ -15,23 +17,16 @@ namespace UltraSkins.UI.Camp
         [SerializeField] public bool thunderstore = false;
         public Image border;
         public SkinDetails skinDetails;
-      
+        public TextMeshProUGUI Label;
         public Texture2D RawIcon;
         private Sprite Icon;
 /*         public bool warning;
         public bool error; */
-
+        private SkinPackData packDataRef;
         public ErrorType ET = ErrorType.None;
 
         public string filePath;
 
-        [Header("Data")]
-        public string SkinName;
-        public string SkinDescription = null;
-        public string VerNum;
-        public string warningmessage;
-        public string Author;
-        public bool isplugin;
         public DetailObject DETOB = new DetailObject();
 
         public enum ErrorType
@@ -70,14 +65,6 @@ namespace UltraSkins.UI.Camp
                 Exclaim.SetActive(false);
                 break;
             }
-            if (thunderstore)
-            {
-                border.color = new Color32(23, 255, 176, 255);
-            }
-            else
-            {
-                border.color = Color.white;
-            }
         }
         void OnDestroy()
         {
@@ -94,17 +81,46 @@ namespace UltraSkins.UI.Camp
             if (componentToToggle != null)
                 componentToToggle.enabled = isEnabled; */
         }
-        void Start()
-        {
-     
-                            Icon = Sprite.Create(RawIcon, new Rect(0, 0, RawIcon.width, RawIcon.height), new Vector2(0.5f, 0.5f));
-/*             if (componentToToggle != null)
-            {
-                componentToToggle.enabled = isEnabled;
-            } */
-            makeObject();
-            
 
+
+        public void ConfigureButtonInfo(SkinPackData packData)
+        {
+            packDataRef = packData;
+            filePath = packData.path;
+            SetDisplayName(packData.Name);
+            DETOB.SkinDescription = packData.Description;
+            DETOB.Author = packData.Author;
+            Texture2D PackIcon = packData.RequestPackIcon();
+            if (PackIcon != null)
+            {
+                RawIcon = PackIcon;
+
+            }
+            Icon = Sprite.Create(RawIcon, new Rect(0, 0, RawIcon.width, RawIcon.height), new Vector2(0.5f, 0.5f));
+            border.color = packData.RequestAccentColor();
+            DETOB.isPlugin = packData.hasPlugins;
+            DETOB.versionNumber = packData.Version;
+            IReadOnlyList<SkinPackNotice> notices = packData.RequestNotices();
+            if (notices.Count > 0)
+            {
+
+                StringBuilder builder = new StringBuilder();
+                foreach (SkinPackNotice notice in notices)
+                {
+                    builder.AppendJoin("\n", notice.GetNoticeString());
+
+                }
+                ET = ButtonEnableManager.ErrorType.Warning;
+                DETOB.warningmessage = builder.ToString();
+            }
+            DecideColor();
+
+        }
+
+        void SetDisplayName(string Name)
+        {
+            DETOB.SkinName = Name;
+            Label.text = Name;
 
         }
 
@@ -119,28 +135,6 @@ namespace UltraSkins.UI.Camp
 
             }
 
-        }
-        public void makeObject()
-        {
-            if (SkinDescription != null)
-                DETOB.SkinDescription = SkinDescription;
-
-            if (Icon != null)
-                DETOB.icon = Icon;
-
-            if (Author != null)
-                DETOB.Author = Author;
-
-            if (warningmessage != null)
-                DETOB.warningmessage = warningmessage;
-
-            if (VerNum != null)
-                DETOB.versionNumber = VerNum;
-
-            DETOB.isPlugin = isplugin;  
-
-            if (SkinName != null)
-                DETOB.SkinName = SkinName;
         }
 
         void OnValidate()

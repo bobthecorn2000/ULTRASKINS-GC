@@ -1,0 +1,68 @@
+
+[
+  {
+    "ID": "GeneralLabel",
+    "Label": "- General -",
+    "Type": "category"
+  },
+  {
+    "ID": "V1Color",
+    "Label": "V1 colored in menu",
+    "Type": "toggle",
+    "Default": true,
+    "Disclaimer": "Requires Restart"
+  },
+    {
+    "ID": "FileExplorer",
+    "Label": "- SmileOS File Explorer -",
+    "Type": "category"
+  },
+    {
+    "ID": "TN_In_FileViewer",
+    "Label": "Use Dynamic Thumbnails in file viewer",
+    "Type": "toggle",
+    "Default": true
+  },
+  {
+    "ID": "TN_MaxAmount",
+    "Label": "Cap on Dynamic Thumbnails",
+    "Type": "int",
+    "Default": 100,
+    "Disclaimer": "Higher values use more RAM"
+  },
+{
+    "ID": "BTN_GlobalSkinFolder",
+    "Label": "Open Global Skin Folder",
+    "Type": "Button"
+  },
+  {
+    "ID": "BTN_AboutMenu",
+    "Label": "About",
+    "Type": "Button"
+    
+  },
+  {
+    "ID": "CreatorLabel",
+    "Label": "- Skin Maker -",
+    "Type": "category"
+  },
+  {
+    "ID": "MaxTextureToPngPerFrame",
+    "Label": "PNG Conversions per frame",
+    "Type": "int",
+    "Default": 3,
+    "Disclaimer": "Higher values may cause more stutter"
+  },
+    {
+    "ID": "DebugLabel",
+    "Label": "- BatonPass Logging -",
+    "Type": "category"
+  },
+  {
+    "ID": "LogLevel",
+    "Label": "Log Level",
+    "Type": "Dropdown",
+    "Options": ["Fatal","Success","Error","Warning","Info","Debug"],
+    "Default":"Warning"
+  }
+]

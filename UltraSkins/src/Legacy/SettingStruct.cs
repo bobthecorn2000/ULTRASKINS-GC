@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace UltraSkins.Configuration
+namespace UltraSkins.Legacy.Configuration
 {
 [System.Serializable]
 public class SettingEntry

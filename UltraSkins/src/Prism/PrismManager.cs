@@ -1,15 +1,19 @@
+using BatonPassLogger;
+using HarmonyLib;
 using System;
 using System.Collections.Generic;
 using System.Text;
+using UltraSkins.Harmonic;
 using UltraSkins.UI;
-
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.SceneManagement;
+using UltraSkins.Utils;
+
 
 namespace UltraSkins.Prism
 {
-    public class PrismManager : MonoBehaviour
+    public class PrismManager
     {
        
         public Material toon;
@@ -43,18 +47,19 @@ namespace UltraSkins.Prism
         private Dictionary<string, Color[]> lastloaded = new Dictionary<string, Color[]>();
         public static PrismManager Instance { get; private set; }
 
-        void Awake()
+
+        public static ServiceStartPackage StartService(PrismManager SelfObject)
         {
-            if (Instance != null && Instance != this)
+            if (Instance != null)
             {
-                UnityEngine.Object.Destroy(gameObject);
-                return;
+                BatonPass.Warn("Prism has already started and cannot be started again!");
+                return new ServiceStartPackage(false, "Prism has already started and cannot be started again");
             }
-            Instance = this;
-            DontDestroyOnLoad(gameObject);
 
+            BatonPass.Info("Prism Service has started");
+            Instance = SelfObject;
+            return new ServiceStartPackage(true, "Prism Service was started Correctly");
         }
-
 
 
         public void Cache(string weapon, int ID, Color color)

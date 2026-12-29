@@ -40,7 +40,7 @@ namespace UltraSkins.Weaver
         string IconOverride;
         Texture2D packIcon;
 
-        
+        public string path => directoryInfo.FullName;
 
         //Flags
         public bool HiddenInMenu { get; private set; } = false;
@@ -184,43 +184,27 @@ namespace UltraSkins.Weaver
         {
             packIcon = tex;
         }
-        public void SetupBEM(ButtonEnableManager BEM)
+
+        public Texture2D RequestPackIcon()
         {
-            BatonPass.Debug("setting up BEM for " + Name);
-            BEM.filePath = directoryInfo.FullName;
-            BEM.SkinName = Name;
-            BEM.SkinDescription = Description;
-            BEM.Author = Author;
-            if (packIcon != null)
-            {
-                BEM.RawIcon = packIcon;
-                
-            }
-            if (skinProfType == SkinProfileDirType.Thunderstore || skinProfType == SkinProfileDirType.R2modman)
-            {
-                BEM.thunderstore = true;
-            }
-            if (hasPlugins)
-            {
-                BEM.isplugin = true;
-            }
-
-            //generate strings from issues
-            if (notices.Count > 0)
-            {
-                
-                StringBuilder builder = new StringBuilder();
-                foreach (SkinPackNotice notice in notices)
-                {
-                    builder.AppendJoin("\n", notice.GetNoticeString());
-
-                }
-                BEM.ET = ButtonEnableManager.ErrorType.Warning;
-                BEM.warningmessage = builder.ToString();
-            }
-
-
+            return packIcon;
         }
+
+        public Color32 RequestAccentColor()
+        {
+            if(USC.ModManagerAccentColors.TryGetValue(skinProfType,out Color32 value))
+            {
+                return value;
+            }
+            return new Color32(255, 255, 255, 255);
+        }
+
+        public IReadOnlyList<SkinPackNotice> RequestNotices()
+        {
+            return notices.AsReadOnly();
+        }
+
+        
 
     }
 

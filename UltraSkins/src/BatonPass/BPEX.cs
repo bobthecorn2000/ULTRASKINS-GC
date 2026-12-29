@@ -119,7 +119,7 @@ namespace BatonPassLogger.EX
             ExpectedService = expectedservice;
         }
 
-        public BPServiceNotStarted(string expectedservice, string message, Exception inner) : base($"The ModManagerInfo was not valid for reason: {message}", inner)
+        public BPServiceNotStarted(string expectedservice, string message, Exception inner) : base($"The Service {expectedservice} is not running and is required to complete this operation: {message}", inner)
 
         {
             Messagething = message;

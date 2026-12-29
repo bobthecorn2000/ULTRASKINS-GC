@@ -17,7 +17,7 @@ namespace UltraSkins.Prism
         /* 
         FORMAT DOC STUFF
         byte 00-02:MAGIC [RAY]
-        byte 03:VERSION [an Int]
+        byte 03:VERSION [an Int, no greater then 255]
         byte 04:Mode (an int, 0 for off, 1 for custom, 2 for preset)
         byte 05:Preset (an int, 1-4 or more. ignored if mode is anything other then 2)
         byte 06-15:RESERVED
@@ -142,10 +142,10 @@ namespace UltraSkins.Prism
 
         string MakePath(string wep)
         {
-            return Path.Combine(SettingsManager.Instance.SaveSettingsLocation, "Prism", wep + ".ray");
+            return Path.Combine(USC.GCDIR,USC.SAVEDATA, USC.PRISM, wep + ".ray");
         }
 
-        public void SetFlag(string wep, flags flag, int value)
+        public void SetFlag(string wep, flags flag, int value) 
         {
             string path = MakePath(wep);
             FileStream fs = null;

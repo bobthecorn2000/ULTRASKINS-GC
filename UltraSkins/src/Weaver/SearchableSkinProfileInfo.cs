@@ -14,8 +14,8 @@ namespace UltraSkins.Weaver
 
         public DirectoryInfo ProfileLocation { get; private set; }
 
-        public List<SkinPackData> ProfileSkinPacks { get; private set; } = new List<SkinPackData>();
-        public List<SkinMultiPackData> ProfileMultiSkinPacks { get; private set; } = new List<SkinMultiPackData>();
+        private List<SkinPackData> ProfileSkinPacks = new List<SkinPackData>();
+        private List<SkinMultiPackData> ProfileMultiSkinPacks = new List<SkinMultiPackData>();
 
         public bool ShouldSearch { get; set; }
 
@@ -50,7 +50,7 @@ namespace UltraSkins.Weaver
                     SkinPackData skinpackdata = new SkinPackData(subfolder, DirectoryType,foldstruct);
                     ProfileSkinPacks.Add(skinpackdata);
                 }
-                if (DirectoryType != SkinProfileDirType.Thunderstore || DirectoryType != SkinProfileDirType.R2modman){
+                if (DirectoryType != SkinProfileDirType.Thunderstore && DirectoryType != SkinProfileDirType.R2modman){
                     if (foldstruct == FolderStructureType.Raw)
                     {
                         SkinPackData skinpackdata = new SkinPackData(subfolder, DirectoryType, foldstruct);
@@ -70,6 +70,12 @@ namespace UltraSkins.Weaver
             }
             //SkinPackFolders = ProfileLocation.GetDirectories().ToList();
         }
+
+        public IReadOnlyList<SkinPackData> GetSkinPacks()
+        {
+            return ProfileSkinPacks.AsReadOnly();
+        }
+
 
         private void DetermineFolderType()
         {

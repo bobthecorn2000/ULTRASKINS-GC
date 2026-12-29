@@ -51,7 +51,7 @@ namespace UltraSkins
         public ModManagerInfo MMI { get; private set; }
 
 
-        private List<SearchableSkinProfileInfo> SkinSearchDirectories = new List<SearchableSkinProfileInfo>();
+        
 
         public static ServiceStartPackage StartService(ProfileService SelfObject)
         {
@@ -70,12 +70,13 @@ namespace UltraSkins
             {
                 BatonPass.Debug("none found");
                 SelfObject.SaveDataDirectory = Path.Combine(USC.GCDIR, USC.SAVEDATA, USC.BUILDTYPE);
-
+                
             }
             else
             {
                 BatonPass.Info($"The Mod Manager {SelfObject.MMI.DirectoryType} was found. Setting Profile Name to {SelfObject.MMI.ProfileName}");
                 SelfObject.SaveDataDirectory = Path.Combine(USC.GCDIR, USC.SAVEDATA, SelfObject.MMI.DirectoryType.ToString(), SelfObject.MMI.ProfileName);
+                
             }
             SelfObject.DataFile = Path.Combine(SelfObject.SaveDataDirectory, USC.DATAFILE);
 
@@ -84,16 +85,60 @@ namespace UltraSkins
             return new ServiceStartPackage(true, "ProfileInfo was started Correctly");
         }
 
+        public static void SetDefaultSearchPaths()
+        {
+            AddDirToSearch(SkinProfileDirType.Global, "GlobalSkins", Instance.GlobalSkinsDirectory);
+            if (Instance.MMI != null)
+            {
+                AddDirToSearch(MMtypeToDirType(Instance.MMI.DirectoryType), Instance.MMI.ProfileName, Directory.GetParent(USC.MODPATH).FullName);
+            }
+            
+            
+        }
+        private List<SearchableSkinProfileInfo> SkinSearchDirectories = new List<SearchableSkinProfileInfo>();
+        private HashSet<int> ProfileHashes = new HashSet<int>();
 
         public static void AddDirToSearch(SkinProfileDirType ProfType, string ProfName, string profPath)
         {
-            throw new NotImplementedException();
+            if (!ProfileService.Instance.ProfileHashes.Contains(profPath.GetHashCode()))
+            {
+                SearchableSkinProfileInfo profileInfo = new SearchableSkinProfileInfo(ProfType, ProfName, profPath);
+                ProfileService.Instance.SkinSearchDirectories.Add(profileInfo);
+                ProfileService.Instance.ProfileHashes.Add(profPath.GetHashCode());
+            }
+            else
+            {
+                BatonPass.Warn($"Could not add {ProfName} as it already is being tracked");
+            }
+
+
         }
 
-        public static Dictionary<string, string> GetActiveSearchPaths()
+        public static IReadOnlyList<SearchableSkinProfileInfo> GetActiveSearchPaths()
         {
-            throw new NotImplementedException();
+            IReadOnlyList<SearchableSkinProfileInfo> ROProfInfo = ProfileService.Instance.SkinSearchDirectories.AsReadOnly();
+            return ROProfInfo;
         }
+
+        private static SkinProfileDirType MMtypeToDirType(ModManagerType MMT)
+        {
+            switch (MMT)
+            {
+                case ModManagerType.R2modman:
+                    return SkinProfileDirType.R2modman;
+                case ModManagerType.Thunderstore:
+                    return SkinProfileDirType.Thunderstore;
+                case ModManagerType.Gale:
+                    return SkinProfileDirType.Gale;
+                default:
+                    return SkinProfileDirType.Other;
+
+            }
+            
+
+
+        }
+
 
     }
 

@@ -302,11 +302,12 @@ namespace UltraSkins
             AppliedSkinSaveSerialization serializer = new AppliedSkinSaveSerialization();
             BatonPass.Debug("Created The Serializer");
             BatonPass.Debug("looking for the dll, appdata paths and merging the directory strings");
-            
 
 
 
-            filepathArray = serializer.Load();
+
+            AppliedSkinSaveInfo info = serializer.Load();
+            filepathArray = info.SkinLocation;
             BatonPass.Info("Read data.USGC from " + filepathArray);
             ReloadTextures(filepathArray, true);
 

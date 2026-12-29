@@ -35,7 +35,7 @@ namespace UltraSkins.UI.Camp
             {
                 bool visible =
                     string.IsNullOrEmpty(query) ||
-                    item.SkinName.ToLowerInvariant().Contains(query) || item.SkinDescription.ToLowerInvariant().Contains(query) || item.Author.ToLowerInvariant().Contains(query);
+                    item.DETOB.SkinName.ToLowerInvariant().Contains(query) || item.DETOB.SkinDescription.ToLowerInvariant().Contains(query) || item.DETOB.Author.ToLowerInvariant().Contains(query);
 
                 item.gameObject.SetActive(visible);
             }

@@ -11,13 +11,13 @@ namespace UltraSkins.UI.Creator
         // Start is called before the first frame update
         void OnEnable()
         {
-            SettingsManager.Instance.ShowPreviewWireFrame(true);
-            SettingsManager.Instance.ShowSettingsAssets(true);
+            Legacy.Configuration.SettingsManager.Instance.ShowPreviewWireFrame(true);
+            Legacy.Configuration.SettingsManager.Instance.ShowSettingsAssets(true);
         }
         void OnDisable()
         {
-            SettingsManager.Instance.ShowPreviewWireFrame(false);
-            SettingsManager.Instance.ShowSettingsAssets(false);
+            Legacy.Configuration.SettingsManager.Instance.ShowPreviewWireFrame(false);
+            Legacy.Configuration.SettingsManager.Instance.ShowSettingsAssets(false);
         }
     }
 }

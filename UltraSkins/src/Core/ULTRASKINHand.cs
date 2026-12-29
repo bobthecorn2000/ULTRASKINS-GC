@@ -19,6 +19,7 @@ using UnityEngine.UI;
 using UltraSkins.Configuration;
 using static UltraSkins.API.USAPI;
 using static UltraSkins.HoldEm;
+using UltraSkins.Prism;
 
 
 //using UltraSkins.Prism;
@@ -49,7 +50,7 @@ namespace UltraSkins
         public BPGUIManager BPGUI;
         private bool firstmenu = true;
         public bool swapped = false;
-        public UltraSkins.Configuration.SettingsManager settingsmanager;
+        public UltraSkins.Legacy.Configuration.SettingsManager settingsmanager;
         public Legacy.TowStorage PtowStorage;
         public CompatLayer compatlayer = new CompatLayer();
         public bool UsingCompatLayer = false;      
@@ -76,7 +77,7 @@ namespace UltraSkins
             BatonPass.Info("Starting Bootstrapper");
             BatonPass.Debug("Plugin path set to " + USC.MODPATH);
             BatonPass.Debug("NAVI: APPDATAPATH AT: " + USC.GCDIR);
-            BatonPass.Info("Loading UI Code");
+            //BatonPass.Info("Loading UI Code");
             //Assembly.Load(File.ReadAllBytes(Path.Combine(USC.MODPATH, "usUI.dll")));
             BatonPass.Info("Loading Content Catalog");
             var catalog = Addressables.LoadContentCatalogAsync(Path.Combine(USC.MODPATH, "catalog.json"), true).WaitForCompletion();
@@ -103,8 +104,11 @@ namespace UltraSkins
             BatonPass.Info("Starting Profile Service");
             ProfileService ps = new ProfileService();
             ProfileService.StartService(ps);
-
-
+            ProfileService.SetDefaultSearchPaths();
+            //Prism Custom Colors
+            BatonPass.Info("Starting PrismService");
+            PrismManager pm = new PrismManager();
+            PrismManager.StartService(pm);
 
             BatonPass.Info("Starting Compatibility Layer");
             UsingCompatLayer = compatlayer.PluginConfigCompatBoot();
@@ -125,7 +129,7 @@ namespace UltraSkins
 
         void Start()
         {
-            BatonPass.Info("Starting BatonPassGUI");
+            BatonPass.Info("Starting Legacy BatonPassGUI");
             if (BPGUIManager.BPGUIinstance == null)
             {
                 GameObject managerObject = new GameObject("BPGUIManager");
@@ -135,13 +139,9 @@ namespace UltraSkins
             BatonPass.Info("Creating Settings Manager");
             MenuCreator.CreateSMan();
             BatonPass.Info("Suppressing Logs to user chosen level");
-            BootstrapLoggerConfig.LoadUserLogPref(SettingsManager.Instance.GetSettingValue<string>("LogLevel"));
+            BootstrapLoggerConfig.LoadUserLogPref(Legacy.Configuration.SettingsManager.Instance.GetSettingValue<string>("LogLevel"));
 
-            if (Prism.PrismManager.Instance == null)
-            {
-                GameObject PrismManagerObject = new GameObject("Prism");
-                PrismManagerObject.AddComponent<Prism.PrismManager>();
-            }
+
         }
 
 
@@ -211,7 +211,7 @@ namespace UltraSkins
             if (mode.name == "b3e7f2f8052488a45b35549efb98d902")
             {
 
-                MenuCreator.makethemenu();
+                MenuCreator.MakeTheMenu();
                 if (firstmenu == true)
                 {
                     firstmenu = false;
@@ -229,7 +229,7 @@ namespace UltraSkins
             }
             else
             {
-                MenuCreator.makethemenu();
+                MenuCreator.MakeTheMenu();
                 //Pause menu is disabled for now
                 //MenuCreator.makethePausemenu();
             }

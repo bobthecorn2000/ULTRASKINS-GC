@@ -45,6 +45,9 @@ namespace UltraSkins.Weaver
 
 
 
+
+
+
         public static FolderStructureType? DetermineStructureType(string path)
         {
             if (string.IsNullOrEmpty(path))

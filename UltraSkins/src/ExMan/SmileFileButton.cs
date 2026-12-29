@@ -157,7 +157,7 @@ namespace UltraSkins.ExMan
                     FolderIcon.SetActive(true);
                     break;
                 case IconType.Image:
-                    if (SettingsManager.Instance.GetSettingValue<bool>("TN_In_FileViewer") &&  hardcap == false)
+                    if (Legacy.Configuration.SettingsManager.Instance.GetSettingValue<bool>("TN_In_FileViewer") &&  hardcap == false)
                     {
                         ImageIcon.SetActive(true);
                         Sprite thumbsprite = await LoadTextureFromFile(FullPath);

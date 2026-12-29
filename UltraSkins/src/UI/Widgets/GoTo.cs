@@ -22,7 +22,7 @@ namespace UltraSkins.UI.Widgets
 
     private void OnClick()
     {
-        var manager = SettingsManager.Instance;
+        var manager = Legacy.Configuration.SettingsManager.Instance;
             if (rootpanel != null)
             {
             rootpanel.SetActive(false);
